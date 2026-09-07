@@ -13,6 +13,15 @@ enum Suit: String, CaseIterable, Hashable {
     }
 
     var isRed: Bool { self == .hearts || self == .diamonds }
+
+    var imageCode: String {
+        switch self {
+        case .spades:   return "S"
+        case .hearts:   return "H"
+        case .diamonds: return "D"
+        case .clubs:    return "C"
+        }
+    }
 }
 
 enum Rank: String, CaseIterable, Hashable {
@@ -27,6 +36,8 @@ struct Card: Identifiable, Hashable {
     let rank: Rank
 
     var id: String { "\(rank.rawValue)\(suit.rawValue)" }
+
+    var imageName: String { "Cards/\(rank.rawValue)\(suit.imageCode)" }
 
     static let deck: [Card] = Suit.allCases.flatMap { suit in
         Rank.allCases.map { rank in Card(suit: suit, rank: rank) }
