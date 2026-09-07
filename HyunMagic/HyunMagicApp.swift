@@ -9,9 +9,14 @@ import SwiftUI
 
 @main
 struct HyunMagicApp: App {
+    @State private var settings = AppSettingsService.shared
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(settings)
+                .environment(\.locale, Locale(identifier: settings.language))
+                .environment(\.localizationBundle, settings.bundle)
         }
     }
 }

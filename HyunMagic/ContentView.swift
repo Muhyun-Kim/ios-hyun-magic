@@ -5,11 +5,18 @@ enum Route: Hashable {
 }
 
 struct ContentView: View {
+    @Environment(\.localizationBundle) private var bundle
+    @State private var isSettingsShown = false
+
     var body: some View {
         NavigationStack {
             List {
                 NavigationLink(value: Route.trickDetail) {
-                    Label("카드 선택 & 리빌", systemImage: "suit.spade.fill")
+                    Label {
+                        Text("카드 선택 & 리빌", bundle: bundle)
+                    } icon: {
+                        Image(systemName: "suit.spade.fill")
+                    }
                 }
             }
             .navigationTitle("HyunMagic")
@@ -19,10 +26,21 @@ struct ContentView: View {
                     TrickDetailView()
                 }
             }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { isSettingsShown = true } label: {
+                        Image(systemName: "gearshape")
+                    }
+                }
+            }
+            .sheet(isPresented: $isSettingsShown) {
+                SettingsView()
+            }
         }
     }
 }
 
 #Preview {
     ContentView()
+        .environment(AppSettingsService.shared)
 }

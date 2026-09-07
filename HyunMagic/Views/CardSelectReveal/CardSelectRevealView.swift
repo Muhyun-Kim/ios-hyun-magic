@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct CardSelectRevealView: View {
+    @Environment(\.localizationBundle) private var bundle
     @Environment(\.dismiss) private var dismiss
     @State private var viewModel = CardSelectRevealViewModel()
 
@@ -9,7 +10,9 @@ struct CardSelectRevealView: View {
             content
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("닫기") { dismiss() }
+                        Button { dismiss() } label: {
+                            Text("닫기", bundle: bundle)
+                        }
                     }
                 }
                 .toolbar(viewModel.isSelecting ? .visible : .hidden, for: .navigationBar)
