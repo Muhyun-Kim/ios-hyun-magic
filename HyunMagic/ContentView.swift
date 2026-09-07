@@ -1,21 +1,25 @@
-//
-//  ContentView.swift
-//  HyunMagic
-//
-//  Created by 김무현 on 2026/09/07.
-//
-
 import SwiftUI
+
+enum Route: Hashable {
+    case trickDetail
+}
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            List {
+                NavigationLink(value: Route.trickDetail) {
+                    Label("카드 선택 & 리빌", systemImage: "suit.spade.fill")
+                }
+            }
+            .navigationTitle("HyunMagic")
+            .navigationDestination(for: Route.self) { route in
+                switch route {
+                case .trickDetail:
+                    TrickDetailView()
+                }
+            }
         }
-        .padding()
     }
 }
 
