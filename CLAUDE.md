@@ -32,5 +32,6 @@ xcodebuild -project HyunMagic.xcodeproj -scheme HyunMagic -sdk iphonesimulator b
 - 새 마술 트릭을 추가할 땐 `specs/tricks/`에 사양 문서부터 작성
 - UI 작업 시 Design.md의 색상/타이포그래피/컴포넌트 규칙을 따를 것 (미정 항목이면 먼저 제안)
 - API 키, 인증 정보는 코드에 하드코딩 금지 (`.xcconfig` + `.gitignore` 사용)
+- UI에 표시되는 문자열은 반드시 String Catalog(`.xcstrings`)를 통해 로컬라이즈할 것 — 한국어/일본어/영어 3개 언어 필수. 문자열 하드코딩 금지
 - 아키텍처나 디자인을 크게 바꾸는 변경은 해당 문서 업데이트 먼저, 코드는 그다음
 - 커밋 전 빌드 성공 확인

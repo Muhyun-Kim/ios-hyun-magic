@@ -45,6 +45,15 @@ Extensions/
 - API 응답은 DTO(Codable)로 받고 `Models/`의 내부 모델로 변환해서 사용 (API 스펙 변경이 내부 로직에 영향 없도록)
 - API 키 등 민감 정보는 `.xcconfig` + `.gitignore`로 관리, 코드에 하드코딩 금지
 
+## 다국어 / 로컬라이제이션
+
+- **문자열 리소스**: Xcode String Catalog (`.xcstrings`) 사용 — `ko`, `ja`, `en` 3개 언어 관리
+- **언어 저장**: `UserDefaults` — 키 `app_language`, 값 `"ko"` / `"ja"` / `"en"`
+  - 저장값 없을 때 기기 언어(`Locale.current`)에서 자동 감지. `ko` → 한국어, `ja` → 일본어, 그 외 → 영어
+- **앱 전체 적용**: `@main App`에서 `@AppStorage("app_language")`로 언어 코드를 읽어 `.environment(\.locale, Locale(identifier: langCode))`로 주입
+- **언어 변경**: 설정 화면에서 선택 → `UserDefaults` 갱신 → SwiftUI 환경이 자동 업데이트되어 즉시 반영 (앱 재시작 불필요)
+- **관리 위치**: `Services/AppSettingsService.swift` — 언어 코드 읽기/쓰기 담당. View는 `@AppStorage` 또는 Service를 통해 접근
+
 ## 열린 설계 결정 사항
 
 - [ ] 카메라 기반 트릭에서 카드 인식 방식: 코너 크롭 vs 전체 이미지 분류
