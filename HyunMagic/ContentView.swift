@@ -1,7 +1,8 @@
 import SwiftUI
 
 enum Route: Hashable {
-    case trickDetail
+    case cardSelectReveal
+    case cardPenetration
 }
 
 struct ContentView: View {
@@ -11,20 +12,31 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             List {
-                NavigationLink(value: Route.trickDetail) {
+                NavigationLink(value: Route.cardSelectReveal) {
                     Label {
                         Text("카드 선택 & 리빌", bundle: bundle)
                     } icon: {
                         Image(systemName: "suit.spade.fill")
                     }
                 }
+                NavigationLink(value: Route.cardPenetration) {
+                    Label {
+                        Text("카드 관통", bundle: bundle)
+                    } icon: {
+                        Image(systemName: "rectangle.portrait.and.arrow.forward")
+                    }
+                }
             }
             .navigationTitle("HyunMagic")
             .navigationDestination(for: Route.self) { route in
                 switch route {
-                case .trickDetail:
+                case .cardSelectReveal:
                     TrickDetailView(title: "카드 선택 & 리빌") {
                         CardSelectRevealView()
+                    }
+                case .cardPenetration:
+                    TrickDetailView(title: "카드 관통") {
+                        CardPenetrationView()
                     }
                 }
             }
