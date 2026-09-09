@@ -1,6 +1,7 @@
 import SwiftUI
 
-// MARK: - 퇴장 애니메이션 상수
+// MARK: - 상수
+private let revealDelay: Double = 3            // 터치 후 카드가 나타나기까지의 지연 시간(초)
 private let dismissAnimationDuration: Double = 3
 private let dismissMinScale: Double = 0.05
 
@@ -12,6 +13,7 @@ struct CardPenetrationView: View {
     @State private var viewModel = CardPenetrationViewModel()
     @State private var cardScale: Double = 1.0
     @State private var cardOpacity: Double = 1.0
+    @State private var hasScheduledReveal = false
 
     var body: some View {
         NavigationStack {
@@ -41,7 +43,14 @@ struct CardPenetrationView: View {
         case .waiting:
             Color.black.ignoresSafeArea()
                 .contentShape(Rectangle())
-                .onTapGesture { viewModel.reveal() }
+                .onTapGesture {
+                    guard !hasScheduledReveal else { return }
+                    hasScheduledReveal = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + revealDelay) {
+                        viewModel.reveal()
+                        hasScheduledReveal = false
+                    }
+                }
 
         case .revealed:
             revealedContent
