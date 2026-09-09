@@ -1,7 +1,10 @@
 import SwiftUI
 
-struct TrickDetailView: View {
+struct TrickDetailView<MagicView: View>: View {
     @Environment(\.localizationBundle) private var bundle
+    let title: LocalizedStringKey
+    @ViewBuilder let magicView: () -> MagicView
+
     @State private var isMagicStarted = false
     @State private var isDescriptionShown = false
 
@@ -25,9 +28,9 @@ struct TrickDetailView: View {
             .controlSize(.large)
             Spacer()
         }
-        .navigationTitle(Text("카드 선택 & 리빌", bundle: bundle))
+        .navigationTitle(Text(title, bundle: bundle))
         .fullScreenCover(isPresented: $isMagicStarted) {
-            CardSelectRevealView()
+            magicView()
         }
         .sheet(isPresented: $isDescriptionShown) {
             DescriptionPlaceholderView()

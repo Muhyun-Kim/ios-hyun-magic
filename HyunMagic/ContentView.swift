@@ -23,7 +23,9 @@ struct ContentView: View {
             .navigationDestination(for: Route.self) { route in
                 switch route {
                 case .trickDetail:
-                    TrickDetailView()
+                    TrickDetailView(title: "카드 선택 & 리빌") {
+                        CardSelectRevealView()
+                    }
                 }
             }
             .toolbar {
