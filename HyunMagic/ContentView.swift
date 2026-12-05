@@ -3,6 +3,7 @@ import SwiftUI
 enum Route: Hashable {
     case cardSelectReveal
     case cardPenetration
+    case stopwatch
 }
 
 struct ContentView: View {
@@ -26,6 +27,13 @@ struct ContentView: View {
                         Image(systemName: "rectangle.portrait.and.arrow.forward")
                     }
                 }
+                NavigationLink(value: Route.stopwatch) {
+                    Label {
+                        Text("스톱워치", bundle: bundle)
+                    } icon: {
+                        Image(systemName: "stopwatch")
+                    }
+                }
             }
             .navigationTitle("HyunMagic")
             .navigationDestination(for: Route.self) { route in
@@ -37,6 +45,10 @@ struct ContentView: View {
                 case .cardPenetration:
                     TrickDetailView(title: "카드 관통") {
                         CardPenetrationView()
+                    }
+                case .stopwatch:
+                    TrickDetailView(title: "스톱워치") {
+                        StopwatchTrickView()
                     }
                 }
             }
